@@ -1,0 +1,8 @@
+# Save as .streamlit/config.toml in your project root (next to app.py), then restart Streamlit
+[theme]
+base = "dark"
+primaryColor = "#e62b1e"
+backgroundColor = "#080a12"
+secondaryBackgroundColor = "#101426"
+textColor = "#e6e9f2"
+font = "sans serif"
