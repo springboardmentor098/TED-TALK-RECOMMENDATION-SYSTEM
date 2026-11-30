@@ -37,10 +37,7 @@ st.set_page_config(
 # ============================================================
 
 def apply_custom_theme():
-    """
-    Professional TED-red theme with subtle animations.
-    Uses translucent colours so it looks right in BOTH light and dark mode.
-    """
+    
     st.markdown(
         """
         <style>
