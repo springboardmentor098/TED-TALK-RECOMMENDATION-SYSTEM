@@ -1,0 +1,365 @@
+import streamlit as st
+
+# Page configuration
+st.set_page_config(
+    page_title="TED Talks Recommendation System",
+    page_icon="🎤",
+    layout="wide"
+)
+
+# Home page
+st.title("🎤 TED Talks Recommendation System")
+
+st.subheader("Discover Talks That Match Your Interests")
+
+st.write(
+    """
+    Welcome to the TED Talks Recommendation System!
+
+    This application helps users discover interesting TED Talks
+    using Machine Learning and recommendation techniques.
+
+    Explore talks and find recommendations based on content
+    and user preferences.
+    """
+)
+
+st.info("Use the options below to explore TED Talks and recommendations.")
+
+# Load the cleaned TED Talks dataset
+import pandas as pd
+
+@st.cache_data
+def load_data():
+    return pd.read_csv("data/processed/ted_talks_cleaned.csv")
+
+df = load_data()
+
+st.success(f"Successfully loaded {len(df)} TED Talks!")
+
+# TED Talk Selection
+st.header("🔎 Explore TED Talks")
+
+selected_talk = st.selectbox(
+    "Search and select a TED Talk:",
+    df["title"].dropna().unique()
+)
+
+st.write("### Selected TED Talk")
+st.write(selected_talk)
+
+# Display Selected Talk Details
+talk_details = df[df["title"] == selected_talk].iloc[0]
+
+st.subheader("📖 About This Talk")
+
+st.write(talk_details["description"])
+
+
+# User Interest Selection
+st.header("🎯 Select Your Interests")
+
+all_topics = (
+    df["topics"]
+    .dropna()
+    .astype(str)
+    .str.split(",")
+    .explode()
+    .str.strip()
+)
+
+available_interests = sorted(
+    [topic for topic in all_topics.unique() if topic]
+)
+
+selected_interests = st.multiselect(
+    "Choose your preferred topics:",
+    available_interests
+)
+
+if selected_interests:
+    st.write("Your selected interests:", ", ".join(selected_interests))
+
+# Recommendations Based on Selected Interests
+st.header("🎯 Talks Based on Your Interests")
+
+if selected_interests:
+    interest_recommendations = df[
+        df["topics"].fillna("").apply(
+            lambda topics: any(
+                interest.lower() in topics.lower()
+                for interest in selected_interests
+            )
+        )
+    ]
+
+    if not interest_recommendations.empty:
+        st.write("### Recommended TED Talks")
+
+        for _, talk in interest_recommendations.head(5).iterrows():
+            st.subheader(talk["title"])
+            st.write(talk["description"])
+            st.divider()
+    else:
+        st.info("No talks found for the selected interests.")
+else:
+    st.info("Please select your interests to get recommendations.")
+
+    # Recommendation Method Selection
+st.header("⚙️ Recommendation Preferences")
+
+recommendation_method = st.radio(
+    "Choose your recommendation method:",
+    ["Content-Based", "Collaborative Filtering", "Hybrid Recommendation"]
+)
+
+st.write("Selected method:", recommendation_method)
+import joblib
+
+@st.cache_resource
+def load_models():
+    content_similarity = joblib.load(
+        "models/content_similarity_matrix.pkl"
+    )
+    user_item_matrix = joblib.load(
+        "models/user_item_matrix.pkl"
+    )
+    user_similarity_matrix = joblib.load(
+        "models/user_similarity_matrix.pkl"
+    )
+
+    return content_similarity, user_item_matrix, user_similarity_matrix
+
+
+content_similarity, user_item_matrix, user_similarity_matrix = load_models()
+
+st.success("Recommendation models loaded successfully!")
+
+def recommend_content(selected_title, top_n=5):
+
+    if selected_title not in df["title"].values:
+        return pd.DataFrame()
+
+    talk_index = df[df["title"] == selected_title].index[0]
+
+    similarity_scores = list(
+        enumerate(content_similarity[talk_index])
+    )
+
+    similarity_scores = sorted(
+        similarity_scores,
+        key=lambda x: x[1],
+        reverse=True
+    )
+
+    similarity_scores = [
+        item for item in similarity_scores
+        if item[0] != talk_index
+    ]
+
+    top_talks = similarity_scores[:top_n]
+
+    recommendations = df.iloc[
+        [item[0] for item in top_talks]
+    ][["talk_id", "title", "topics", "description"]].copy()
+
+    recommendations["score"] = [
+        item[1] for item in top_talks
+    ]
+
+    return recommendations.reset_index(drop=True)
+if recommendation_method == "Content-Based":
+
+    if st.button("Get Recommendations"):
+
+        recommendations = recommend_content(selected_talk)
+
+        if not recommendations.empty:
+
+            st.subheader("Recommended TED Talks")
+
+            for _, talk in recommendations.iterrows():
+                st.markdown(f"### {talk['title']}")
+                st.write(talk["description"])
+                st.write(f"Topics: {talk['topics']}")
+                st.write(f"Similarity Score: {talk['score']:.4f}")
+                st.divider()
+
+        else:
+            st.info("No recommendations found.")
+
+def recommend_for_user(user_id, top_n=5):
+
+    if user_id not in user_item_matrix.index:
+        return pd.DataFrame()
+
+    similar_users = user_similarity_matrix[user_id].drop(user_id)
+
+    other_users_ratings = user_item_matrix.loc[similar_users.index]
+
+    weighted_scores = other_users_ratings.T.dot(similar_users)
+
+    total_weights = other_users_ratings.T.dot(similar_users.abs())
+
+    scores = weighted_scores / total_weights.replace(0, float("nan"))
+
+    rated_talks = user_item_matrix.loc[user_id]
+    rated_talks = rated_talks[rated_talks > 0].index
+
+    scores = scores.drop(index=rated_talks, errors="ignore")
+
+    recommendations = scores.dropna().sort_values(
+        ascending=False
+    ).head(top_n)
+
+    result = recommendations.rename("score").reset_index()
+    result.columns = ["talk_id", "score"]
+
+    result = result.merge(
+        df[["talk_id", "title", "topics", "description"]].drop_duplicates("talk_id"),
+        on="talk_id",
+        how="left"
+    )
+
+    return result[["talk_id", "title", "topics", "description", "score"]]
+
+if recommendation_method == "Collaborative Filtering":
+
+    selected_user_id = st.selectbox(
+        "Select User ID:",
+        user_item_matrix.index.tolist()
+    )
+
+    if st.button("Get Recommendations"):
+
+        recommendations = recommend_for_user(selected_user_id)
+
+        if not recommendations.empty:
+
+            st.subheader("Recommended TED Talks for You")
+
+            for _, talk in recommendations.iterrows():
+                st.markdown(f"### {talk['title']}")
+                st.write(talk["description"])
+                st.write(f"Topics: {talk['topics']}")
+                st.write(f"Recommendation Score: {talk['score']:.4f}")
+                st.divider()
+
+        else:
+            st.info("No recommendations available for this user.")
+
+def recommend_hybrid(user_id, selected_title, top_n=5):
+    if user_id not in user_item_matrix.index:
+        return pd.DataFrame()
+
+    content_results = recommend_content(selected_title, top_n=10)
+    collab_results = recommend_for_user(user_id, top_n=10)
+
+    if content_results.empty and collab_results.empty:
+        return pd.DataFrame()
+
+    content_scores = content_results[
+        ["talk_id", "score"]
+    ].rename(columns={"score": "content_score"})
+
+    collab_scores = collab_results[
+        ["talk_id", "score"]
+    ].rename(columns={"score": "collab_score"})
+
+    hybrid_results = pd.merge(
+        content_scores, collab_scores,
+        on="talk_id", how="outer"
+    )
+
+    hybrid_results[["content_score", "collab_score"]] = (
+        hybrid_results[["content_score", "collab_score"]].fillna(0)
+    )
+
+    hybrid_results["hybrid_score"] = (
+        0.6 * hybrid_results["content_score"]
+        + 0.4 * hybrid_results["collab_score"]
+    )
+
+    hybrid_results = hybrid_results.merge(
+        df[["talk_id", "title", "topics", "description"]].drop_duplicates("talk_id"),
+        on="talk_id", how="left"
+    )
+
+    return hybrid_results.sort_values(
+        "hybrid_score", ascending=False
+    ).head(top_n).reset_index(drop=True)
+
+if recommendation_method == "Hybrid Recommendation":
+
+    selected_user_id = st.selectbox(
+        "Select User ID for Hybrid Recommendations:",
+        user_item_matrix.index.tolist(),
+        key="hybrid_user"
+    )
+
+    if st.button("Get Hybrid Recommendations"):
+
+        recommendations = recommend_hybrid(
+            selected_user_id,
+            selected_talk
+        )
+
+        if not recommendations.empty:
+
+            st.subheader("Hybrid TED Talk Recommendations")
+
+            for _, talk in recommendations.iterrows():
+                st.markdown(f"### {talk['title']}")
+                st.write(talk["description"])
+                st.write(f"Topics: {talk['topics']}")
+                st.write(
+                    f"Hybrid Score: {talk['hybrid_score']:.4f}"
+                )
+                st.divider()
+
+        else:
+            st.info("No hybrid recommendations available.")
+
+            # TED Talk Star Rating
+
+# TED Talk Star Rating
+
+st.header("⭐ Rate This TED Talk")
+
+
+
+rating_value = st.feedback(
+    "stars",
+    key="ted_talk_rating"
+)
+
+if rating_value is not None:
+
+    user_rating = rating_value + 1
+
+    st.write(f"Your rating: {user_rating}/5")
+
+    if st.button("Submit Rating", key="submit_ted_rating"):
+
+        import os
+
+        interaction_file = "data/interaction/user_interactions.csv"
+
+        new_rating = pd.DataFrame([{
+            "user_id": rating_user_id,
+            "talk_id": int(
+                df.loc[df["title"] == selected_talk, "talk_id"].iloc[0]
+            ),
+            "rating": user_rating,
+            "like_dislike": "like" if user_rating >= 3 else "dislike",
+            "interaction_type": "rating"
+        }])
+
+        new_rating.to_csv(
+            interaction_file,
+            mode="a",
+            header=not os.path.exists(interaction_file),
+            index=False
+        )
+
+        st.success("Your rating has been saved successfully!")

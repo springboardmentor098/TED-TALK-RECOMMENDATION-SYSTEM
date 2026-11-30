@@ -360,3 +360,20 @@ The completed implementation demonstrates how different recommendation technique
 B.Tech – Computer Science and Engineering
 
 **Project:** Personalized TED Talks Recommendation System Using Machine Learning
+
+## Task 11: Streamlit Application
+
+The TED Talks Recommendation System is developed using Streamlit.
+
+**Features:**
+- TED Talk search and selection.
+- Interest-based recommendations.
+- Content-Based, Collaborative Filtering and Hybrid recommendations.
+- Star rating and rating storage.
+
+**Run the Application:**
+
+```bash
+pip install -r requirements.txt
+python -m streamlit run app.py
+The TED Talks Recommendation System is developed using Streamlit.
