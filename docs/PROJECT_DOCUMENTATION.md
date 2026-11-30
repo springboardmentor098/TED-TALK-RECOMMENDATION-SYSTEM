@@ -12,6 +12,10 @@ This project addresses this problem by developing a personalized recommendation 
 
 The application is developed using Python and Streamlit. Users can register, log in, search for TED Talks, provide ratings, like or dislike talks, save talks, and receive personalized recommendations.
 
+The application has been successfully deployed using Streamlit Community Cloud and is publicly accessible through a web browser.
+
+**Live Application:** https://personalized-ted-talk-recommender.streamlit.app/
+
 ## 2. Problem Statement
 
 Traditional content discovery systems often depend on manual searching or general popularity. These approaches may not provide recommendations that match individual user preferences.
@@ -32,24 +36,26 @@ The objective of this project is to develop a recommendation system that analyze
 - Evaluate recommendation performance.
 - Develop an interactive Streamlit application.
 - Store user information and interactions.
+- Deploy the application using Streamlit Community Cloud.
 
 ## 4. Technologies Used
 
-| Technology        | Purpose                        |
-| ----------------- | ------------------------------ |
-| Python            | Main programming language      |
-| Pandas            | Data manipulation              |
-| NumPy             | Numerical operations           |
-| Scikit-learn      | Machine learning algorithms    |
-| TF-IDF            | Text feature extraction        |
-| Cosine Similarity | Similarity measurement         |
-| SciPy             | Sparse matrix operations       |
-| Joblib            | Saving and loading model files |
-| Matplotlib        | Data visualization             |
-| Seaborn           | Exploratory data analysis      |
-| Streamlit         | Web application development    |
-| Jupyter Notebook  | Model development              |
-| Git and GitHub    | Version control                |
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine learning algorithms |
+| TF-IDF | Text feature extraction |
+| Cosine Similarity | Similarity measurement |
+| SciPy | Sparse matrix operations |
+| Joblib | Saving and loading model files |
+| Matplotlib | Data visualization |
+| Seaborn | Exploratory data analysis |
+| Streamlit | Web application development |
+| Jupyter Notebook | Model development |
+| Git and GitHub | Version control and project management |
+| Streamlit Community Cloud | Application deployment |
 
 ## 5. Dataset Description
 
@@ -74,19 +80,19 @@ Contains the transcripts of TED Talks. Transcript information helps the recommen
 
 ### 5.3 Processed Dataset
 
-After cleaning and preprocessing, the project uses a dataset containing 2,550 TED Talks.
+After cleaning and preprocessing, the project uses a dataset containing **2,550 TED Talks**.
 
 Important columns include:
 
-- title
-- description
-- tags
-- main_speaker
-- speaker_occupation
-- event
-- views
-- url
-- transcript
+- `title`
+- `description`
+- `tags`
+- `main_speaker`
+- `speaker_occupation`
+- `event`
+- `views`
+- `url`
+- `transcript`
 
 ## 6. System Architecture
 
@@ -102,7 +108,7 @@ The system consists of the following major components:
 8. Streamlit application.
 9. User account and interaction storage.
 
-### System Workflow
+### 6.1 System Workflow
 
 ```text
         TED Talks Dataset
@@ -142,6 +148,43 @@ The system consists of the following major components:
                 |
                 v
         Personalized Recommendations
+```
+
+### 6.2 Application Workflow
+
+```text
+             User
+               |
+               v
+       Open Streamlit App
+               |
+               v
+       Registration / Login
+               |
+               v
+        User Authentication
+               |
+               v
+       TED Talks Application
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+     Search  Feedback  Bookmarks
+       |       |        |
+       +-------+--------+
+               |
+               v
+       Recommendation Model
+               |
+               v
+     Personalized Recommendations
+               |
+               v
+          User Profile
+               |
+               v
+             Logout
 ```
 
 ## 7. Methodology
@@ -200,7 +243,10 @@ The system calculates cosine similarity between TF-IDF vectors.
 
 Cosine similarity is calculated as:
 
-Cosine Similarity = (A · B) / (||A|| × ||B||)
+\[
+\text{Cosine Similarity} =
+\frac{A \cdot B}{\|A\| \times \|B\|}
+\]
 
 Where:
 
@@ -258,7 +304,7 @@ The Hybrid Recommendation System combines Content-Based Filtering and Collaborat
 
 The general formula is:
 
-Hybrid Score = (Content Weight × Content Score) + (Collaborative Weight × Collaborative Score)
+`Hybrid Score = (Content Weight × Content Score) + (Collaborative Weight × Collaborative Score)`
 
 The weights are selected using model evaluation results from Notebook 10.
 
@@ -274,30 +320,38 @@ The hybrid approach uses both talk-content information and user-preference infor
 
 The recommendation system is evaluated using recommendation metrics.
 
-### 8.1 Precision\@K
+### 8.1 Precision@K
 
-Precision\@K measures the proportion of recommended items in the top K results that are relevant.
+Precision@K measures the proportion of recommended items in the top K results that are relevant.
 
-Precision\@K = Relevant Recommended Items / Total Recommended Items
+\[
+\text{Precision@K} =
+\frac{\text{Relevant Recommended Items}}
+{\text{Total Recommended Items}}
+\]
 
-### 8.2 Recall\@K
+### 8.2 Recall@K
 
-Recall\@K measures the proportion of relevant items successfully included in the top K recommendations.
+Recall@K measures the proportion of relevant items successfully included in the top K recommendations.
 
-Recall\@K = Relevant Recommended Items / Total Relevant Items
+\[
+\text{Recall@K} =
+\frac{\text{Relevant Recommended Items}}
+{\text{Total Relevant Items}}
+\]
 
 ### 8.3 Feature Selection Experiment
 
 Different combinations of textual features were evaluated.
 
-| Feature Combination                     | Precision\@5 |
-| --------------------------------------- | -----------: |
-| Title Only                              |         0.35 |
-| Title + Tags                            |         0.64 |
-| Title + Description + Tags              |         0.64 |
-| Title + Description + Transcript + Tags |         0.76 |
+| Feature Combination | Precision@5 |
+|---|---:|
+| Title Only | 0.35 |
+| Title + Tags | 0.64 |
+| Title + Description + Tags | 0.64 |
+| Title + Description + Transcript + Tags | 0.76 |
 
-The combination of title, description, transcript, and tags achieved the highest Precision\@5 in this preliminary feature-selection experiment.
+The combination of title, description, transcript, and tags achieved the highest Precision@5 in this preliminary feature-selection experiment.
 
 These results should be distinguished from the final evaluation results generated in Notebook 10.
 
@@ -307,9 +361,9 @@ The Streamlit application provides an interface for users to interact with the r
 
 ### 9.1 User Registration
 
-New users can create accounts by providing the required registration information and interests.
-
-Each registered user receives a unique User ID.
+- New users can create accounts by providing the required registration information and interests.
+- Each registered user receives a unique User ID.
+- Passwords are stored using password hashing rather than plain-text storage.
 
 ### 9.2 User Login
 
@@ -333,16 +387,26 @@ Users can:
 
 The application uses the Hybrid Recommendation System to generate recommendations based on available talk information and user interactions.
 
-### 9.6 Data Storage
+### 9.6 User Profile and Session Management
+
+The application provides user profile functionality and session-based access to the available features.
+
+Users can log out when they finish using the application.
+
+### 9.7 Data Storage
 
 The academic prototype uses CSV files for storing user and interaction information.
 
 Password storage uses password hashing rather than storing plain-text passwords.
 
+User account and interaction data are excluded from Git tracking where configured through `.gitignore`.
+
+**Cloud storage limitation:** The deployed application uses local CSV-based storage. Streamlit Community Cloud does not guarantee permanent persistence of files written to the application's local filesystem. User accounts and interactions may be lost after a restart or redeployment. A persistent database or external storage solution is required for long-term data retention.
+
 ## 10. Project Structure
 
 ```text
-TED_Talks_Recommendation/
+ted-talks-recommender/
 │
 ├── app.py
 ├── requirements.txt
@@ -369,24 +433,33 @@ TED_Talks_Recommendation/
 ├── models/
 ├── reports/
 ├── screenshots/
+│
 └── docs/
     ├── PROJECT_DOCUMENTATION.md
     └── TESTING_REPORT.md
-    
 ```
 
+The above structure is representative. Exact files may vary depending on the completed project stages.
+
 ## 11. Installation and Execution
+
+The project can be run locally using Python and Streamlit.
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM.git
+git clone https://github.com/vsambashivareddy2038/ted-talks-recommender.git
 ```
 
 ### Step 2: Navigate to the project directory
 
 ```bash
-cd TED-TALK-RECOMMENDATION-SYSTEM
+cd ted-talks-recommender
+```
+
+Switch to the development branch if required:
+
+```bash
 git switch samba-shiva-reddy
 ```
 
@@ -402,6 +475,18 @@ Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+Windows Command Prompt:
+
+```cmd
+.venv\Scripts\activate
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
 ```
 
 ### Step 5: Install dependencies
@@ -422,7 +507,78 @@ Open the local URL displayed in the terminal, usually:
 
 All required datasets and saved model files must be available at the paths expected by the application.
 
-## 12. Limitations
+## 12. Requirements
+
+The application uses the following Python dependencies:
+
+```text
+streamlit==1.67.0
+pandas==3.0.6
+numpy==2.5.3
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+```
+
+These dependencies are maintained in `requirements.txt`.
+
+The deployed application was configured with Python 3.14 on Streamlit Community Cloud.
+
+## 13. Deployment
+
+The application has been successfully deployed using **Streamlit Community Cloud**.
+
+### 13.1 Live Application
+
+**Deployment URL:**
+
+https://personalized-ted-talk-recommender.streamlit.app/
+
+The application can be accessed through a web browser without running it locally.
+
+### 13.2 Deployment Configuration
+
+| Configuration | Value |
+|---|---|
+| Hosting Platform | Streamlit Community Cloud |
+| GitHub Repository | `vsambashivareddy2038/ted-talks-recommender` |
+| Deployment Branch | `samba-shiva-reddy` |
+| Main Application File | `app.py` |
+| Python Version | 3.14 |
+| Dependency File | `requirements.txt` |
+
+### 13.3 Deployment Procedure
+
+The following steps were used to deploy the application:
+
+1. The project source code was maintained in the GitHub repository.
+2. The `requirements.txt` file was configured with the required dependencies.
+3. Streamlit Community Cloud was opened and connected with GitHub.
+4. A new application was created.
+5. The project repository was selected.
+6. The `samba-shiva-reddy` branch was selected.
+7. The main application file was set to `app.py`.
+8. Python 3.14 was selected in Advanced Settings.
+9. The application was deployed.
+10. The generated public URL was opened to verify that the application loaded.
+
+### 13.4 Deployment Verification
+
+After deployment, the application was opened through its public URL.
+
+The registration interface loaded successfully, and the user confirmed that the application's features were working.
+
+Further application test details are maintained in `docs/TESTING_REPORT.md`.
+
+### 13.5 Cloud Storage Consideration
+
+The application currently uses CSV-based local storage for user-related data.
+
+Streamlit Community Cloud's local filesystem is not guaranteed to retain changes permanently. Therefore, user profiles and interactions may not survive application restarts or redeployments.
+
+For a production-ready application, persistent storage such as PostgreSQL or another suitable database should be integrated.
+
+## 14. Limitations
 
 - Collaborative filtering currently uses simulated ratings from 30 users for the first 50 talks.
 - The remaining talks do not have historical collaborative ratings.
@@ -431,8 +587,9 @@ All required datasets and saved model files must be available at the paths expec
 - CSV storage is not suitable for large-scale concurrent users.
 - The system's performance depends on dataset quality and available interactions.
 - Recommendations may be less personalized for users with limited interaction history.
+- The deployed application does not currently provide guaranteed persistent storage for user accounts and interactions.
 
-## 13. Future Enhancements
+## 15. Future Enhancements
 
 Possible future improvements include:
 
@@ -441,12 +598,13 @@ Possible future improvements include:
 - Improving collaborative filtering.
 - Incorporating transformer-based text embeddings.
 - Adding recommendation explanations.
-- Using a database instead of CSV files.
+- Using a persistent database instead of CSV files.
 - Improving authentication and data security.
 - Adding more advanced user preference controls.
-- Deploying the application with reliable persistent storage.
+- Implementing persistent cloud storage.
+- Improving application scalability and performance.
 
-## 14. Conclusion
+## 16. Conclusion
 
 The Personalized TED Talks Recommendation System demonstrates the application of machine learning techniques to personalized content discovery.
 
@@ -456,9 +614,11 @@ TF-IDF vectorization and cosine similarity are used to analyze textual informati
 
 The Streamlit application provides an interactive interface for registration, login, TED Talk discovery, user interactions, and personalized recommendations.
 
-The project provides practical experience in data preprocessing, exploratory data analysis, feature extraction, recommendation algorithms, model evaluation, application development, and deployment.
+The application has been successfully deployed on Streamlit Community Cloud, making the recommendation system accessible through a public web link.
 
-## 15. Project Information
+The project provides practical experience in data preprocessing, exploratory data analysis, feature extraction, recommendation algorithms, model evaluation, application development, testing, and cloud deployment.
+
+## 17. Project Information
 
 **Project Title:** Personalized TED Talks Recommendation System Using Machine Learning
 
@@ -468,8 +628,18 @@ The project provides practical experience in data preprocessing, exploratory dat
 
 **Application Framework:** Streamlit
 
-**Project Repository:** https://github.com/springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM/tree/samba-shiva-reddy
+**Hosting Platform:** Streamlit Community Cloud
 
-**Deployment URL:** Not deployed yet.
+**GitHub Repository:**  
+https://github.com/vsambashivareddy2038/ted-talks-recommender
 
-**Project Status:** Academic prototype. Testing and deployment are in progress.
+**Development Branch:** `samba-shiva-reddy`
+
+**Live Application:**  
+https://personalized-ted-talk-recommender.streamlit.app/
+
+**Project Status:** Successfully deployed academic prototype.
+
+---
+
+**Note:** This project was developed for academic and learning purposes. The recommendation system uses simulated interaction data for initial experimentation and evaluation.

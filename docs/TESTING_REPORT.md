@@ -8,9 +8,9 @@ Testing is an important stage in the development of the Personalized TED Talks R
 
 The purpose of testing is to verify that the Streamlit application, recommendation models, user interactions, and data storage components work correctly.
 
-The application was tested to ensure that its major functionalities operate as expected and that the machine learning models are properly integrated with the application.
+The application was tested locally and deployed successfully on Streamlit Community Cloud. The major functionalities were checked to ensure that the application works as expected in the deployed environment.
 
-This report describes the testing procedures, test cases, results, and observations obtained during the evaluation of the application.
+This report describes the testing procedures, test cases, results, observations, and deployment verification.
 
 ## 2. Testing Objectives
 
@@ -23,8 +23,9 @@ The main objectives of testing are:
 - Test user interaction features.
 - Confirm that recommendations are generated correctly.
 - Verify integration with saved machine learning models.
+- Check application behaviour after cloud deployment.
 - Identify and resolve application errors.
-- Check the overall usability and performance of the application.
+- Evaluate the overall usability and functionality of the application.
 
 ## 3. Testing Environment
 
@@ -40,6 +41,8 @@ The main objectives of testing are:
 | Dataset Size | 2,550 TED Talks |
 | User Interaction Dataset | 30 simulated users |
 | Recommendation Approach | Hybrid Recommendation |
+| Deployment Platform | Streamlit Community Cloud |
+| Repository Hosting | GitHub |
 
 ## 4. Testing Methodology
 
@@ -51,13 +54,14 @@ Functional testing verifies whether individual application features work as expe
 
 The following functionalities were tested:
 
-- User registration
-- User login and logout
-- TED Talk searching
-- Rating and liking talks
-- Saving or bookmarking talks
-- Generating personalized recommendations
-- Viewing user profiles
+- User registration.
+- User login and logout.
+- TED Talk searching.
+- Rating and liking talks.
+- Disliking talks.
+- Saving or bookmarking talks.
+- Generating personalized recommendations.
+- Viewing user profiles.
 
 ### 4.2 Input Validation Testing
 
@@ -73,11 +77,17 @@ The TED Talk catalogue, TF-IDF vectorizer, TF-IDF matrix, user-item interaction 
 
 ### 4.4 Recommendation Testing
 
-Recommendation testing verifies whether the Hybrid Recommendation System generates valid and relevant TED Talk recommendations using content-based and collaborative filtering techniques.
+Recommendation testing verifies whether the Hybrid Recommendation System generates valid TED Talk recommendations using content-based and collaborative filtering techniques.
 
 ### 4.5 Usability Testing
 
 Usability testing checks whether users can navigate the application, understand its features, and interact with the recommendation system without difficulty.
+
+### 4.6 Deployment Testing
+
+Deployment testing verifies whether the application works correctly after being published on Streamlit Community Cloud.
+
+The public application URL was opened, and the deployed interface and major application functionalities were checked.
 
 ## 5. Functional Test Cases
 
@@ -117,7 +127,7 @@ Input validation test cases were executed to verify that the application handles
 
 The application uses saved model artifacts generated through the project notebooks.
 
-The following components were tested to verify successful integration.
+The following components were checked to verify successful integration.
 
 | Component | Expected Result | Actual Result | Status |
 |---|---|---|---|
@@ -153,7 +163,7 @@ The content-based recommendation component uses the complete catalogue of 2,550 
 
 The collaborative filtering component uses the available simulated interactions from 30 users and the first 50 TED Talks.
 
-The hybrid approach combines the available content-based and collaborative filtering information to generate personalized recommendations.
+The hybrid approach combines the available content-based and collaborative filtering information to generate recommendations.
 
 ### Recommendation Limitations
 
@@ -204,9 +214,10 @@ The following observations were recorded:
 - The complete TED Talk catalogue is loaded successfully.
 - Saved machine learning models are integrated with the Streamlit application.
 - User profile information is displayed correctly.
-- The application navigation and interface work as expected.
+- Application navigation and the interface work as expected.
+- The deployed application is accessible through its public Streamlit URL.
 
-### Final Testing Summary
+### Final Local Testing Summary
 
 | Category | Total Test Cases | Passed | Failed | Not Tested |
 |---|---:|---:|---:|---:|
@@ -215,7 +226,7 @@ The following observations were recorded:
 | Model Integration | 7 | 7 | 0 | 0 |
 | **Total** | **27** | **27** | **0** | **0** |
 
-**Overall Testing Result:** All 27 listed test cases passed successfully.
+**Overall Local Testing Result:** All 27 listed test cases passed successfully.
 
 ## 11. Errors Identified and Corrections
 
@@ -234,35 +245,94 @@ No outstanding critical application errors were observed during the completed te
 
 ## 12. Deployment Testing
 
-Deployment testing is performed separately from local application testing.
+The application was successfully deployed using **Streamlit Community Cloud**.
 
-The local application was tested successfully.
+### Deployment Details
 
-The following checks should be completed after deployment:
+| Component | Details |
+|---|---|
+| Deployment Platform | Streamlit Community Cloud |
+| Source Code Repository | GitHub |
+| Repository | `vsambashivareddy2038/ted-talks-recommender` |
+| Deployment Branch | `samba-shiva-reddy` |
+| Main Application File | `app.py` |
+| Python Version | 3.14 |
+| Deployment Status | Successfully Deployed |
+| Application URL | https://personalized-ted-talk-recommender.streamlit.app/ |
 
-- Verify that the public application URL opens.
-- Verify that the home page loads.
-- Test registration and login.
-- Test TED Talk searching.
-- Test recommendation generation.
-- Check application logs for errors.
-- Verify how user data behaves after an application restart.
+### Deployment Test Cases
 
-**Deployment Platform:** Streamlit Community Cloud (planned)
+| Test ID | Test Scenario | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| DT01 | Open public application URL | Application opens successfully | Deployed application opened successfully | Passed |
+| DT02 | Load application home page | Home page displays correctly | Home page displayed correctly | Passed |
+| DT03 | Open registration interface | Registration interface is accessible | Registration interface displayed correctly | Passed |
+| DT04 | Access application features | Major application features work correctly | Application functionality checked successfully | Passed |
 
-**Deployment URL:** To be added after successful deployment.
+The deployed application was opened successfully, and its major functionalities were confirmed to be working.
 
-**Deployment Status:** Pending deployment verification.
+### Important Deployment Consideration: Data Persistence
 
-## 13. Conclusion
+The application uses CSV files for storing user information and interactions.
+
+On Streamlit Community Cloud, files written to the application's local filesystem are not guaranteed to persist across restarts, redeployments, or instance replacement.
+
+Therefore:
+
+- User accounts and interactions stored in local CSV files may be lost after an application restart or redeployment.
+- The current CSV-based implementation is suitable for an academic demonstration.
+- A persistent external database, such as PostgreSQL or MongoDB, is recommended for long-term storage.
+
+This limitation should be considered before using the application with real users.
+
+## 13. Final Testing Summary
+
+The project completed local functional testing, input validation, machine learning integration testing, recommendation testing, and deployment verification.
+
+| Testing Category | Result |
+|---|---|
+| Functional Testing | Passed |
+| Input Validation Testing | Passed |
+| Model Integration Testing | Passed |
+| Recommendation Testing | Passed |
+| Performance and Usability Testing | Passed |
+| Streamlit Cloud Deployment | Successful |
+| Public Application Access | Verified |
+
+The local test suite recorded 27 successful test cases, with no failed or untested cases.
+
+The deployed application was also opened successfully, and its major functionalities were checked.
+
+## 14. Conclusion
 
 The testing of the Personalized TED Talks Recommendation System confirmed that its major functionalities work correctly.
 
-Functional testing, input validation testing, machine learning model integration testing, recommendation testing, and usability testing were performed successfully.
+Functional testing, input validation testing, machine learning model integration testing, recommendation testing, usability testing, and deployment verification were completed successfully.
 
-All 27 listed test cases passed, with no failed or untested cases remaining in the completed local testing.
+The application supports user registration, authentication, TED Talk discovery, user interactions, and personalized recommendations using the Hybrid Recommendation System.
 
-The application successfully supports user registration, authentication, TED Talk discovery, user interactions, and personalized recommendations using the Hybrid Recommendation System.
+The application was successfully deployed on Streamlit Community Cloud and is accessible through its public URL.
 
-The project is ready for final demonstration based on the completed local testing. Deployment verification will be completed separately after the application is published.
+The project is ready for academic demonstration based on the completed testing. For future production use, persistent database storage and additional real-world testing are recommended.
 
+---
+
+## 15. Project Information
+
+**Project Title:** Personalized TED Talks Recommendation System Using Machine Learning
+
+**Domain:** Machine Learning and Recommendation Systems
+
+**Programming Language:** Python
+
+**Application Framework:** Streamlit
+
+**Deployment Platform:** Streamlit Community Cloud
+
+**GitHub Repository:** https://github.com/vsambashivareddy2038/ted-talks-recommender
+
+**Live Application:** https://personalized-ted-talk-recommender.streamlit.app/
+
+**Project Status:** Successfully developed, tested, and deployed.
+
+**Note:** This project was developed for academic and learning purposes. The collaborative-filtering component uses simulated interaction data for initial experimentation and evaluation.
