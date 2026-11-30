@@ -596,3 +596,6 @@ U030,T005,5,True,False,True,False
 U030,T011,4,True,False,True,False
 U030,T018,4,True,False,True,False
 U030,T033,3,False,False,True,False
+U031,T001,4,True,False,True,True
+U031,T019,4,True,False,True,False
+U031,T038,3,False,False,True,False

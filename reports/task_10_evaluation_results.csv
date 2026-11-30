@@ -1,0 +1,70 @@
+user_id,model,precision_at_5,recall_at_5
+U001,Content-Based,0.0,0.0
+U001,Collaborative Filtering,0.2,0.5
+U001,Hybrid,0.2,0.5
+U002,Content-Based,0.0,0.0
+U002,Collaborative Filtering,0.0,0.0
+U002,Hybrid,0.0,0.0
+U003,Content-Based,0.0,0.0
+U003,Collaborative Filtering,0.0,0.0
+U003,Hybrid,0.2,1.0
+U004,Content-Based,0.0,0.0
+U004,Collaborative Filtering,0.2,0.5
+U004,Hybrid,0.2,0.5
+U005,Content-Based,0.0,0.0
+U005,Collaborative Filtering,0.0,0.0
+U005,Hybrid,0.0,0.0
+U006,Content-Based,0.0,0.0
+U006,Collaborative Filtering,0.2,1.0
+U006,Hybrid,0.2,1.0
+U009,Content-Based,0.0,0.0
+U009,Collaborative Filtering,0.0,0.0
+U009,Hybrid,0.0,0.0
+U011,Content-Based,0.0,0.0
+U011,Collaborative Filtering,0.0,0.0
+U011,Hybrid,0.0,0.0
+U012,Content-Based,0.0,0.0
+U012,Collaborative Filtering,0.0,0.0
+U012,Hybrid,0.0,0.0
+U014,Content-Based,0.0,0.0
+U014,Collaborative Filtering,0.0,0.0
+U014,Hybrid,0.0,0.0
+U015,Content-Based,0.0,0.0
+U015,Collaborative Filtering,0.0,0.0
+U015,Hybrid,0.0,0.0
+U017,Content-Based,0.0,0.0
+U017,Collaborative Filtering,0.0,0.0
+U017,Hybrid,0.0,0.0
+U019,Content-Based,0.0,0.0
+U019,Collaborative Filtering,0.0,0.0
+U019,Hybrid,0.0,0.0
+U020,Content-Based,0.0,0.0
+U020,Collaborative Filtering,0.2,0.5
+U020,Hybrid,0.2,0.5
+U022,Content-Based,0.0,0.0
+U022,Collaborative Filtering,0.0,0.0
+U022,Hybrid,0.0,0.0
+U023,Content-Based,0.0,0.0
+U023,Collaborative Filtering,0.0,0.0
+U023,Hybrid,0.0,0.0
+U024,Content-Based,0.0,0.0
+U024,Collaborative Filtering,0.0,0.0
+U024,Hybrid,0.0,0.0
+U025,Content-Based,0.0,0.0
+U025,Collaborative Filtering,0.0,0.0
+U025,Hybrid,0.0,0.0
+U026,Content-Based,0.0,0.0
+U026,Collaborative Filtering,0.0,0.0
+U026,Hybrid,0.2,0.5
+U027,Content-Based,0.0,0.0
+U027,Collaborative Filtering,0.0,0.0
+U027,Hybrid,0.0,0.0
+U028,Content-Based,0.0,0.0
+U028,Collaborative Filtering,0.0,0.0
+U028,Hybrid,0.0,0.0
+U029,Content-Based,0.0,0.0
+U029,Collaborative Filtering,0.2,1.0
+U029,Hybrid,0.2,1.0
+U030,Content-Based,0.0,0.0
+U030,Collaborative Filtering,0.2,0.3333333333333333
+U030,Hybrid,0.2,0.3333333333333333

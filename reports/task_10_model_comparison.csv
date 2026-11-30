@@ -1,0 +1,4 @@
+model,Average_Precision_at_5,Average_Recall_at_5
+Hybrid,0.06956521739130435,0.23188405797101447
+Collaborative Filtering,0.05217391304347827,0.16666666666666669
+Content-Based,0.0,0.0
