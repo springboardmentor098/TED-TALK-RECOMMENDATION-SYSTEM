@@ -1,14 +1,57 @@
 # TED Talks Hybrid Recommendation System
 
-End-to-end TED Talks recommendation engine and interactive **Streamlit web application** covering **Tasks 1–12** of the internship project.
+A recommendation engine and interactive web app that helps you find your next TED Talk. It combines **content-based filtering**, **collaborative filtering** and a **tuned hybrid model**, served through a dark, futuristic **Streamlit** interface with hover effects and interactive charts.
 
-## Highlights
+Built as an end-to-end internship project covering **Tasks 1-12**: data exploration, cleaning, TF-IDF, three recommenders, evaluation, the web app and automated tests.
 
-- **Content-Based Filtering:** TF-IDF (`20,000` unigram/bigram features) + cosine similarity across talk titles, descriptions, tags, and transcripts (`2,550` TED Talks). Title, description, and tags are emphasized to improve topical matches while retaining transcript context.
-- **Collaborative Filtering:** User-based cosine similarity over simulated user ratings (`18` users × `100` talks).
-- **Tuned Hybrid Model:** Weighted score combination (`80% Content-Based + 20% Collaborative Filtering`, `n_neighbors=5`) with min-max normalization, deduplication, and cold-start fallbacks.
-- **Interactive Web App:** Three-view Discover, For You, and Model Lab experience with ranked search, quick topic filters, topic shelves, one-click similar-talk exploration, responsive talk cards, similarity and score-contribution charts, and a grouped model-metric comparison (`app.py`).
-- **Automated Tests:** 34 unit and Streamlit `AppTest` integration tests (`tests/`).
+---
+
+## Features
+
+| Area | What it does |
+|---|---|
+| Content-based filtering | TF-IDF (20,000 unigram/bigram features) with cosine similarity over titles, descriptions, tags and transcripts for 2,550 talks. Titles, descriptions and tags are weighted more heavily so topical matches rank higher, while transcript context is kept. |
+| Collaborative filtering | User-based cosine similarity over simulated ratings (18 users x 100 talks). |
+| Tuned hybrid model | 80% content + 20% collaborative, 5 neighbours, min-max score normalisation, de-duplication, and cold-start fallbacks to content similarity and popularity. |
+| Web app | Three views (Discover, For you, Model lab) with ranked search, topic filters, one-click "Explore similar", and hover-driven talk cards. |
+| Visual analytics | Interactive Plotly charts: similarity orbit, topic universe, similarity scores, score contributions and model comparison. |
+| Tests | Unit tests and Streamlit `AppTest` integration tests in `tests/`. |
+
+---
+
+## The App
+
+| View | What you can do |
+|---|---|
+| **Discover** | Search by title, speaker or keyword, or pick a topic (Technology, Creativity, Psychology, Science). Choose a talk to see similar talks as hover cards, a **similarity orbit** (closer bubble = more similar, bigger bubble = more views), a similarity-score chart, the **topic universe** treemap, and shelves such as Most watched. |
+| **For you** | Pick an example listener or build your own profile from topics and a few ratings (session only). Switch between Hybrid Blend, Similar Content and Community Taste, then see a score-contribution chart showing why each talk ranked where it did. |
+| **Model lab** | Compare the three recommendation styles side by side for any example listener, adjust the content/collaborative blend, and see the evaluation results. |
+
+**Interface highlights**
+
+- Dark glass theme with an animated background and a cursor-following glow.
+- Hover a talk card to read its description and tags; each card has a score meter.
+- Every chart shows exact values on hover.
+- Respects reduced-motion settings; hover reveals stay visible on touch screens.
+
+---
+
+## How the Recommendations Work
+
+1. **Content model:** each talk becomes a TF-IDF vector; talks closest in cosine similarity to the selected talk are recommended.
+2. **Collaborative model:** finds listeners with similar rating patterns and predicts ratings for talks they liked.
+3. **Hybrid model:** normalises both scores to 0-1, blends them 80/20, removes duplicates and falls back gracefully when a talk or profile has no interaction history.
+
+### Evaluation (held-out, simulated ratings, 18 example profiles)
+
+| Model | Precision@5 | Recall@5 | F1@5 |
+|---|---|---|---|
+| Collaborative filtering (0.0 CB / 1.0 CF) | 0.322 | 0.391 | 0.352 |
+| Hybrid balanced (0.5 CB / 0.5 CF) | 0.389 | 0.478 | 0.427 |
+| **Hybrid tuned (0.8 CB / 0.2 CF), selected** | **0.467** | **0.595** | **0.519** |
+| Content-based only (1.0 CB / 0.0 CF) | 0.444 | 0.570 | 0.495 |
+
+A separate TED related-talk check gives Precision@5 = 0.458. Scores are ranking signals, not probabilities, and results on simulated data do not guarantee how real viewers would respond.
 
 ---
 
@@ -16,53 +59,48 @@ End-to-end TED Talks recommendation engine and interactive **Streamlit web appli
 
 ```text
 TED_Talks_Recommendation_Ajay/
-├── app.py                              # Streamlit web application (Task 11)
+├── app.py                               # Streamlit web application
+├── ui_theme.py                          # Theme, CSS effects, hover cards and Plotly charts
 ├── src/
 │   ├── __init__.py
-│   └── recommender.py                  # Unified CB, CF, and Hybrid engine (Tasks 9-11)
+│   └── recommender.py                   # Content-based, collaborative and hybrid engine
 ├── tests/
-│   ├── test_recommender.py             # Unit & edge-case tests (Task 12)
-│   └── test_app.py                     # Streamlit AppTest integration tests (Task 12)
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_eda_data_quality.ipynb
-│   ├── 03_data_cleaning_preprocessing.ipynb
-│   ├── 04_tfidf_vectorization.ipynb
-│   ├── 05_content_based_recommendation.ipynb
-│   ├── 06_feature_selection_evaluation.ipynb
-│   ├── 07_user_interaction_data.ipynb
-│   ├── 08_collaborative_filtering.ipynb
-│   ├── 09_hybrid_recommendation.ipynb
-│   └── 10_model_evaluation.ipynb
+│   ├── test_recommender.py              # Unit and edge-case tests
+│   └── test_app.py                      # Streamlit AppTest integration tests
+├── notebooks/                           # 01-10: exploration to model evaluation
 ├── data/
-│   ├── raw/ted_talks_merged.csv        # Original dataset (2,550 rows × 18 cols)
-│   ├── processed/ted_talks_cleaned.csv # Cleaned dataset (2,550 rows × 26 cols)
-│   └── interaction/user_interactions.csv # Simulated user ratings (810 rows)
+│   ├── raw/ted_talks_merged.csv         # Original dataset (2,550 rows x 18 cols), never modified
+│   ├── processed/ted_talks_cleaned.csv  # Cleaned dataset (2,550 rows x 26 cols)
+│   └── interaction/user_interactions.csv  # Simulated ratings (810 rows)
 ├── models/
-│   └── tfidf_artifacts.joblib          # Cached TF-IDF vectorizer & matrix (~10.7 MB)
+│   └── tfidf_artifacts.joblib           # Cached TF-IDF vectorizer and matrix (~10.7 MB)
 ├── docs/
-│   ├── TECHNICAL_DOCUMENTATION.md      # Architecture, math, evaluation & deployment
-│   └── PROJECT_PRESENTATION.md         # Final presentation & live demo script
-├── reports/                            # Observation reports & validation notes
-├── .streamlit/config.toml              # Streamlit theme & server config
+│   ├── TECHNICAL_DOCUMENTATION.md       # Architecture, maths, evaluation, deployment
+│   └── PROJECT_PRESENTATION.md          # Presentation and live demo script
+├── reports/                             # Observation reports and validation notes
+├── .streamlit/config.toml               # Dark theme settings for Streamlit
 └── requirements.txt
 ```
 
 ---
 
-## Setup & Installation (Windows PowerShell)
+## Quick Start
+
+**Requirements:** Python 3.10 or newer is recommended, plus `pip`.
+
+### 1. Install
+
+Windows (PowerShell):
 
 ```powershell
-# 1. Create and activate a virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 2. Install dependencies
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-On macOS/Linux:
+macOS / Linux:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -70,52 +108,68 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
----
+`requirements.txt` must include `plotly`, which powers the interactive charts. If it is missing, run `pip install plotly` and add it to the file.
 
-## Running the Application, Tests, and Notebooks
+### 2. Run the app
 
-### 1. Launch the Streamlit Web App
 ```powershell
 python -m streamlit run app.py
 ```
-or 
-.\.venv\Scripts\python.exe -m streamlit run app.py
 
-Then open `http://localhost:8501` in your browser.
+Without activating the environment (Windows): `.\.venv\Scripts\python.exe -m streamlit run app.py`
 
-> Note: On first launch, if `models/tfidf_artifacts.joblib` is missing, the engine automatically builds and caches it from `data/processed/ted_talks_cleaned.csv`. Subsequent startups load in ~0.2 seconds.
+Open `http://localhost:8501`. On first launch, if `models/tfidf_artifacts.joblib` is missing, the engine builds and caches it from `data/processed/ted_talks_cleaned.csv`; later starts load in about 0.2 seconds.
 
-### 2. Run the Automated Test Suite
+After changing `.streamlit/config.toml` or `ui_theme.py`, stop and restart Streamlit so the theme reloads.
+
+### 3. Run the tests
+
 ```powershell
 python -m pytest -v
 ```
-Runs 36 tests covering valid/invalid inputs, cold-start fallbacks, score ordering, deduplication, topical match ordering, interactive navigation, and all three app views.
 
-### 3. Run the Jupyter Notebooks (Tasks 1–10)
+### 4. Run the notebooks (Tasks 1-10)
+
 ```powershell
 python -m jupyter notebook
 ```
-Run `notebooks/01` through `10` sequentially if recreating processed data or model evaluation plots from scratch.
+
+Run `notebooks/01` to `10` in order if you need to recreate the processed data or evaluation plots.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `ModuleNotFoundError: plotly` | `pip install plotly` and add it to `requirements.txt`. |
+| `ModuleNotFoundError: src` | Run the command from the project root, next to `app.py`. |
+| Theme looks light or unstyled | Check `.streamlit/config.toml` exists in the project root, then restart Streamlit. |
+| Cursor glow or card tilt missing | Hard refresh the page (Ctrl+F5). The glass look and charts still work without them. |
+| Port 8501 already in use | `python -m streamlit run app.py --server.port 8502` |
+| First start is slow | The TF-IDF cache is being built once; later starts are fast. |
 
 ---
 
 ## Deployment (Streamlit Community Cloud)
 
-This repository is ready for one-click deployment on **Streamlit Community Cloud**:
-
 1. Push your final branch (`ajay/final`) to GitHub (`springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM`).
 2. Sign in to [share.streamlit.io](https://share.streamlit.io) with GitHub.
-3. Click **New app** and select:
-   - **Repository:** `springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM`
-   - **Branch:** `ajay/final`
-   - **Main file path:** `app.py`
-4. Click **Deploy** — Streamlit Cloud will install `requirements.txt` and start `app.py`.
+3. Click **New app** and choose the repository, the branch `ajay/final`, and main file `app.py`.
+4. Click **Deploy**. Streamlit Cloud installs `requirements.txt` and starts the app.
 
 ---
 
-## Important Notes & Limitations
+## Data Notes and Limitations
 
-- **Keep raw data unchanged:** `data/raw/ted_talks_merged.csv` is never modified.
-- **Simulated user interactions:** `data/interaction/user_interactions.csv` (18 users, 100 talks, 810 rows) is simulated practice data created in Task 7 because the source CSV contains aggregate reaction counts rather than individual user logs.
-- **Cold-start & sparsity:** 2,450 of 2,550 talks have no user interaction history; the hybrid model handles these seamlessly using Content-Based similarity and popularity fallbacks.
-- **Virtual environment:** Do not commit `.venv/` to Git.
+- `data/raw/ted_talks_merged.csv` is never modified.
+- User interactions are **simulated** (18 users, 100 talks, 810 rows) because the source data has aggregate reaction counts, not individual user logs.
+- 2,450 of 2,550 talks have no interaction history. The hybrid model handles them with content similarity and popularity fallbacks.
+- Custom ratings in the app live only in your browser session and are never written to the project data.
+- Do not commit `.venv/` to Git.
+
+---
+
+## Author
+
+Ajay
