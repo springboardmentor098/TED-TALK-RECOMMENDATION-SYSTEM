@@ -175,32 +175,14 @@ TED_Talks_Recommendation_Ajay/
 
 ---
 
-## 🛠️ Troubleshooting
-
-<details>
-<summary><b>Common problems and fixes</b></summary>
-
-| Problem | Fix |
-|---|---|
-| `ModuleNotFoundError: plotly` | `pip install plotly` and add it to `requirements.txt`. |
-| `ModuleNotFoundError: src` | Run the command from the project root, next to `app.py`. |
-| Theme looks light or unstyled | Check that `.streamlit/config.toml` exists in the project root, then restart Streamlit. |
-| Cursor glow or card tilt missing | Hard refresh the page (Ctrl+F5). The glass look and charts still work without them. |
-| Port 8501 already in use | `python -m streamlit run app.py --server.port 8502` |
-| First start is slow | The TF-IDF cache is being built once; later starts are fast. |
-
-</details>
-
----
 
 ## ☁️ Deployment
 
 Deploy for free on **Streamlit Community Cloud**:
 
-1. Push your final branch (`ajay/final`) to GitHub (`springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM`).
-2. Sign in to [share.streamlit.io](https://share.streamlit.io) with GitHub.
-3. Click **New app**, then choose the repository, the branch `ajay/final` and the main file `app.py`.
-4. Click **Deploy**. Streamlit Cloud installs `requirements.txt` and starts the app.
+1. Sign in to [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. Click **New app**, then choose the repository, the branch `ajay/final` and the main file `app.py`.
+3. Click **Deploy**. Streamlit Cloud installs `requirements.txt` and starts the app.
 
 ---
 
