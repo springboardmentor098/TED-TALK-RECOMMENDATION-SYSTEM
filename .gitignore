@@ -1,5 +1,8 @@
 .venv/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml
 
-
+data/processed/ted_talks_cleaned.csv
