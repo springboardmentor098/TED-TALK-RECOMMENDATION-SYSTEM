@@ -155,3 +155,6 @@ Users can explore talks, submit ratings, and receive personalized recommendation
 The dataset is identified as being distributed under the Creative Commons Attribution-NonCommercial 4.0 International licence.
 
 Appropriate attribution must be provided, and the dataset must be used according to its licence terms.
+## Live Application
+
+Deployed Project Link: https://ted-talk-recommendation-system-jsmnfmjhkiumxikebb4gxq.streamlit.app/
