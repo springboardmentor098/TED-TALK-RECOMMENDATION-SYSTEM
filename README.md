@@ -377,3 +377,25 @@ The TED Talks Recommendation System is developed using Streamlit.
 pip install -r requirements.txt
 python -m streamlit run app.py
 The TED Talks Recommendation System is developed using Streamlit.
+## Task 12 – Testing, Documentation and Final Deployment
+
+### Objective
+To validate the complete TED Talks Recommendation System, test its functionality, prepare project documentation, and deploy the application.
+
+### Activities Completed
+1. Tested the application with different user IDs.
+2. Tested valid and invalid inputs.
+3. Verified that recommendations are generated correctly.
+4. Tested the integration of Streamlit with the recommendation models.
+5. Fixed errors and improved application usability.
+6. Tested Content-Based, Collaborative Filtering, and Hybrid recommendations.
+7. Tested the TED Talk rating feature.
+
+### Testing Results
+- Content-Based Recommendation: Passed
+- Collaborative Filtering: Passed
+- Hybrid Recommendation: Passed
+- Rating Feature: Passed
+
+### Deployment
+Deployment and final project demonstration are pending.
