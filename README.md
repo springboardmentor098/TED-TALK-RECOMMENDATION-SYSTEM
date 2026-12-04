@@ -61,7 +61,7 @@ Install dependencies:
 
 ## 7. Run the Application
 
-    streamlit run app.py
+    python -m streamlit run app.py
 
 Open the local URL displayed in the terminal.
 
