@@ -399,3 +399,6 @@ To validate the complete TED Talks Recommendation System, test its functionality
 
 ### Deployment
 Deployment and final project demonstration are pending.
+
+my project deployment link 
+https://ted-talks-recommender-vaishnavi.streamlit.app?utm_source=chatgpt.com

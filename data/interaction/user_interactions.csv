@@ -17,3 +17,16 @@ user_id,talk_id,rating,like_dislike,interaction_type
 1,1,5,like,rating
 3,1,3,like,rating
 1,1,3,like,rating
+1,1,5,like,rating
+1,1,5,like,rating
+1,1,2,dislike,rating
+1,53,3,like,rating
+1,53,3,like,rating
+1,53,3,like,rating
+1,53,5,like,rating
+1,53,3,like,rating
+1,53,2,dislike,rating
+1,53,1,dislike,rating
+1,53,5,like,rating
+4,53,5,like,rating
+5,53,5,like,rating
