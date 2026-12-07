@@ -14,6 +14,186 @@ st.set_page_config(
     layout="wide"
 )
 
+# ==========================================
+# SESSION STATE
+# ==========================================
+
+if "show_dashboard" not in st.session_state:
+    st.session_state.show_dashboard = False
+
+# ==========================================
+# TED TALKS WELCOME PAGE
+# ==========================================
+
+
+# ==========================================
+# EXACT TED TALKS WELCOME PAGE
+# ==========================================
+
+# ==========================================
+# CENTERED TED TALKS WELCOME PAGE
+# ==========================================
+
+if not st.session_state.show_dashboard:
+
+    st.markdown("""
+    <style>
+    .stApp {
+        background: #080D1A;
+    }
+
+    .block-container {
+        padding-top: 3rem;
+        padding-bottom: 1rem;
+    }
+
+    div.stButton {
+        display: flex;
+        justify-content: center;
+        margin-top: -95px;
+        margin-bottom: 55px;
+        position: relative;
+        z-index: 10;
+    }
+
+    div.stButton > button {
+        width: 200px;
+        height: 48px;
+        background: #E31828;
+        color: white;
+        border: 2px solid #FF7777;
+        border-radius: 35px;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 0 20px #E3182880;
+    }
+
+    div.stButton > button:hover {
+        background: #B51227;
+        color: white;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    left, center, right = st.columns([1, 3, 1])
+
+    with center:
+        st.image("welcome.png", use_container_width=True)
+
+        if st.button("Let's Go →"):
+            st.session_state.show_dashboard = True
+            st.rerun()
+
+    st.stop()
+
+
+# ==========================================
+# EXISTING DASHBOARD STARTS HERE
+# KEEP YOUR ORIGINAL CODE BELOW
+# ==========================================
+
+# ==========================================
+# YOUR ORIGINAL DASHBOARD BELOW
+# KEEP ALL EXISTING CODE
+# ==========================================
+
+# ==========================================
+# YOUR EXISTING DASHBOARD STARTS BELOW
+# ==========================================
+
+# ---------- DASHBOARD DESIGN ----------
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #080D1A;
+    color: white;
+}
+
+.block-container {
+    padding-top: 2rem;
+}
+
+div[data-testid="stMetric"] {
+    background: #202D40;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+div.stButton > button {
+    width: 100%;
+    min-height: 65px;
+    background: #202D40;
+    color: white;
+    border: 1px solid #455268;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+div.stButton > button:hover {
+    background: #D91F35;
+    color: white;
+    border-color: #D91F35;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("# 🎤 TED Talks Dashboard")
+st.markdown("### Welcome! Discover ideas worth spreading.")
+st.write("Explore inspiring talks and discover recommendations powered by Machine Learning.")
+
+st.markdown("---")
+
+st.subheader("Explore Your TED Talks")
+
+
+# ---------- DASHBOARD BUTTONS ----------
+
+if "dashboard_option" not in st.session_state:
+    st.session_state.dashboard_option = ""
+
+col1, col2 = st.columns(2)
+
+with col1:
+    if st.button("📚 Explore Talks"):
+        st.session_state.dashboard_option = "Explore Talks"
+
+    if st.button("✨ Get Recommendations"):
+        st.session_state.dashboard_option = "Get Recommendations"
+
+    if st.button("❤️ My Interests"):
+        st.session_state.dashboard_option = "My Interests"
+
+with col2:
+    if st.button("🕘 Watch History"):
+        st.session_state.dashboard_option = "Watch History"
+
+    if st.button("🔍 Search Talks"):
+        st.session_state.dashboard_option = "Search Talks"
+
+    if st.button("ℹ️ About Project"):
+        st.session_state.dashboard_option = "About Project"
+
+
+st.markdown("---")
+st.subheader("Recommendation Methods")
+
+m1, m2, m3 = st.columns(3)
+
+with m1:
+    st.info("**Content-Based Filtering**")
+
+with m2:
+    st.info("**Collaborative Filtering**")
+
+with m3:
+    st.info("**Hybrid Recommendations**")
+
+st.markdown("---")
+st.caption("Powered by Machine Learning | TED Talks Recommendation System")
+
+# ---------- END DASHBOARD DESIGN ----------
+
 # =====================================================
 # 2. HOME PAGE
 # =====================================================
