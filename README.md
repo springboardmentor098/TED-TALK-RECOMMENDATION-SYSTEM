@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
 </p>
 
-A complete data science project that explores TED Talks and recommends relevant videos using **TF-IDF content similarity**, **collaborative filtering**, and a **hybrid recommendation strategy**. It includes a ten-stage Jupyter notebook workflow and an interactive Streamlit application.
+A complete data science project that explores TED Talks and recommends relevant videos using **TF-IDF content similarity**, **collaborative filtering**, and a **hybrid recommendation strategy**. It includes a Streamlit app and a notebook-based workflow for exploration, preprocessing, modeling, and evaluation.
 
 ---
 
@@ -46,7 +46,7 @@ TED talk text → TF-IDF vectors → cosine similarity → ranked recommendation
 
 ### 2. Collaborative Filtering
 
-A user–talk interaction matrix is used to learn patterns between users and talks. The project explores user similarity and matrix-factorization concepts, including SVD, to recommend content favored by similar users.
+A user–talk interaction matrix is used to learn patterns between users and talks. The project explores user similarity and matrix-factorization concepts, including SVD, to recommend content favored by users with similar interaction patterns.
 
 **Best for:** surfacing discoveries based on patterns in user behavior.
 
@@ -240,7 +240,7 @@ Contributions are welcome. To contribute:
 
 ## 📄 License
 
-No license has been specified for this repository yet. Until a license is added, the project may not be redistributed or reused without permission from the authors.
+This project is licensed under the [MIT License](LICENSE).
 
 ## 👤 Author
 
